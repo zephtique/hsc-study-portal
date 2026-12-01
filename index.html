@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Lecture Binder">
 <meta name="mobile-web-app-capable" content="yes">
 
-<title>Lecture Binder — HSC 2nd Paper</title>
+<title>Lecture Binder — HSC</title>
 
 <script>
   (function(){
@@ -261,6 +261,42 @@
     box-shadow: var(--shadow-sm);
   }
 
+  /* Paper Switcher (Higher Math 1st / 2nd Paper) */
+  .paper-switcher {
+    display: none;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: 10px;
+    margin: -12px 0 20px;
+    gap: 4px;
+    box-shadow: var(--shadow-sm);
+  }
+  .paper-switcher.visible { display: flex; }
+  .paper-tab {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+  }
+  .paper-tab:hover { color: var(--text-main); }
+  .paper-tab[aria-selected="true"] {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+  .paper-tab span.en-label { font-size: 0.78rem; font-weight: 500; opacity: 0.85; }
+
   /* Search & Filter Controls */
   .controls-row {
     display: flex; gap: 12px;
@@ -480,7 +516,7 @@
 
   <!-- Spatial Metadata Bar -->
   <div class="top-meta-bar">
-    <span class="mono">HSC · 2ND PAPER</span>
+    <span class="mono" id="paperMetaLabel">HSC · 2ND PAPER</span>
     <span class="mono">Made by Zephyrizz</span>
   </div>
 
@@ -514,6 +550,18 @@
       <button class="subject-tab" data-subject="math" role="tab" aria-selected="false">
         <span class="bn">উচ্চতর গণিত</span>
         <span class="en-label">Higher Math</span>
+      </button>
+    </div>
+
+    <!-- Paper Switcher (Shown for Higher Math) -->
+    <div class="paper-switcher" id="paperSwitcher" role="tablist" aria-label="Higher Math Paper">
+      <button class="paper-tab" data-paper="1" role="tab" aria-selected="false">
+        <span class="bn">১ম পত্র</span>
+        <span class="en-label">· 1st Paper</span>
+      </button>
+      <button class="paper-tab" data-paper="2" role="tab" aria-selected="true">
+        <span class="bn">২য় পত্র</span>
+        <span class="en-label">· 2nd Paper</span>
       </button>
     </div>
 
@@ -575,7 +623,7 @@
 
   // --- Global Haptic Event Delegator (For Mobile) ---
   document.body.addEventListener('touchstart', (e) => {
-    const hapticTarget = e.target.closest('.subject-tab, .filter-pill, .chapter-header, .btn, .theme-toggle, .btn-icon');
+    const hapticTarget = e.target.closest('.subject-tab, .paper-tab, .filter-pill, .chapter-header, .btn, .theme-toggle, .btn-icon');
     if (hapticTarget && 'vibrate' in navigator) {
       try { navigator.vibrate(40); } catch (err) {}
     }
@@ -596,37 +644,47 @@
     physics: {
       label: "পদার্থবিজ্ঞান", labelEn: "Physics", prefix: "PH",
       chapters: [
-        { bn: "তাপগতিবিদ্যা", en: "Thermodynamics", sheets: [] },
-        { bn: "স্থির তড়িৎ", en: "Electrostatics", sheets: [] },
-        { bn: "চল তড়িৎ", en: "Current Electricity", sheets: [] },
-        { bn: "তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব", en: "Magnetic Effect of Current & Magnetism", sheets: [] },
-        { bn: "তড়িৎ চুম্বকীয় আবেশ ও পরিবর্তী প্রবাহ", en: "Electromagnetic Induction & Alternating Current", sheets: [] },
-        { bn: "জ্যামিতিক আলোকবিজ্ঞান", en: "Geometrical Optics", sheets: [] },
-        { bn: "ভৌত আলোকবিজ্ঞান", en: "Physical Optics", sheets: [] },
-        { bn: "আধুনিক পদার্থবিজ্ঞানের সূচনা", en: "Introduction to Modern Physics", sheets: [] },
-        { bn: "পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান", en: "Atomic Model & Nuclear Physics", sheets: [] },
-        { bn: "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স", en: "Semiconductor & Electronics", sheets: [] }
+        { num: 1, bn: "তাপগতিবিদ্যা", en: "Thermodynamics", sheets: [] },
+        { num: 2, bn: "স্থির তড়িৎ", en: "Electrostatics", sheets: [] },
+        { num: 3, bn: "চল তড়িৎ", en: "Current Electricity", sheets: [] },
+        { num: 4, bn: "তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব", en: "Magnetic Effect of Current & Magnetism", sheets: [] },
+        { num: 5, bn: "তড়িৎ চুম্বকীয় আবেশ ও পরিবর্তী প্রবাহ", en: "Electromagnetic Induction & Alternating Current", sheets: [] },
+        { num: 6, bn: "জ্যামিতিক আলোকবিজ্ঞান", en: "Geometrical Optics", sheets: [] },
+        { num: 7, bn: "ভৌত আলোকবিজ্ঞান", en: "Physical Optics", sheets: [] },
+        { num: 8, bn: "আধুনিক পদার্থবিজ্ঞানের সূচনা", en: "Introduction to Modern Physics", sheets: [] },
+        { num: 9, bn: "পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান", en: "Atomic Model & Nuclear Physics", sheets: [] },
+        { num: 10, bn: "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স", en: "Semiconductor & Electronics", sheets: [] }
       ]
     },
-    math: {
-      label: "উচ্চতর গণিত", labelEn: "Higher Math", prefix: "HM",
+    math1: {
+      label: "উচ্চতর গণিত ১ম পত্র", labelEn: "Higher Math 1st Paper", prefix: "HM1",
       chapters: [
-        { bn: "বাস্তব সংখ্যা ও অসমতা", en: "Real Numbers & Inequalities", sheets: [] },
-        { bn: "যোগাশ্রয়ী প্রোগ্রাম", en: "Linear Programming", sheets: [] },
-        { bn: "জটিল সংখ্যা", en: "Complex Numbers", sheets: [] },
-        { bn: "বহুপদী ও বহুপদী সমীকরণ", en: "Polynomials & Polynomial Equations", sheets: [] },
-        { bn: "দ্বিপদী বিস্তৃতি", en: "Binomial Expansion", sheets: [] },
-        { bn: "কণিক", en: "Conics", sheets: [] },
-        { bn: "বিপরীত ত্রিকোণমিতিক ফাংশন ও ত্রিকোণমিতিক সমীকরণ", en: "Inverse Trig Functions & Trig Equations", sheets: [] },
-        { bn: "স্থিতিবিদ্যা", en: "Statics", sheets: [] },
-        { bn: "সমতলে বস্তুকণার গতি", en: "Motion of Particles in a Plane", sheets: [] },
-        { bn: "সম্ভাবনা", en: "Probability", sheets: [] }
+        { num: 7, bn: "সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত", en: "Trigonometric Ratios of Associated Angles", sheets: [] },
+        { num: 9, bn: "অন্তরীকরণ", en: "Differentiation", sheets: [] },
+        { num: 10, bn: "যোগজীকরণ", en: "Integration", sheets: [] }
+      ]
+    },
+    math2: {
+      label: "উচ্চতর গণিত ২য় পত্র", labelEn: "Higher Math 2nd Paper", prefix: "HM2",
+      chapters: [
+        { num: 1, bn: "বাস্তব সংখ্যা ও অসমতা", en: "Real Numbers & Inequalities", sheets: [] },
+        { num: 2, bn: "যোগাশ্রয়ী প্রোগ্রাম", en: "Linear Programming", sheets: [] },
+        { num: 3, bn: "জটিল সংখ্যা", en: "Complex Numbers", sheets: [] },
+        { num: 4, bn: "বহুপদী ও বহুপদী সমীকরণ", en: "Polynomials & Polynomial Equations", sheets: [] },
+        { num: 5, bn: "দ্বিপদী বিস্তৃতি", en: "Binomial Expansion", sheets: [] },
+        { num: 6, bn: "কণিক", en: "Conics", sheets: [] },
+        { num: 7, bn: "বিপরীত ত্রিকোণমিতিক ফাংশন ও ত্রিকোণমিতিক সমীকরণ", en: "Inverse Trig Functions & Trig Equations", sheets: [] },
+        { num: 8, bn: "স্থিতিবিদ্যা", en: "Statics", sheets: [] },
+        { num: 9, bn: "সমতলে বস্তুকণার গতি", en: "Motion of Particles in a Plane", sheets: [] },
+        { num: 10, bn: "সম্ভাবনা", en: "Probability", sheets: [] }
       ]
     }
   };
 
   let SYLLABUS = JSON.parse(JSON.stringify(BASE_SYLLABUS));
   let activeSubject = "physics";
+  let activeMathPaper = "2";
+  let lastDoodleSubject = null;
   let currentSearchQuery = "";
   let filterSheetsOnly = false;
 
@@ -763,10 +821,14 @@
   function applyParsedData(data) {
     SYLLABUS = JSON.parse(JSON.stringify(BASE_SYLLABUS));
     data.forEach(row => {
-      const subj = row.Subject ? row.Subject.toLowerCase().trim() : "";
-      const chIdx = parseInt(row.ChapterIndex, 10) - 1;
-      if (SYLLABUS[subj] && SYLLABUS[subj].chapters[chIdx]) {
-        SYLLABUS[subj].chapters[chIdx].sheets.push({ title: row.Title, driveUrl: row.DriveUrl });
+      const subjRaw = row.Subject ? row.Subject.toLowerCase().trim().replace(/[\s_-]+/g, "") : "";
+      const subj = subjRaw === "math" ? "math2" : subjRaw;
+      const chNum = parseInt(row.ChapterIndex, 10);
+      if (SYLLABUS[subj]) {
+        const chapter = SYLLABUS[subj].chapters.find(ch => ch.num === chNum);
+        if (chapter) {
+          chapter.sheets.push({ title: row.Title, driveUrl: row.DriveUrl });
+        }
       }
     });
   }
@@ -781,17 +843,33 @@
     document.body.className = "subject-" + activeSubject;
     document.documentElement.style.setProperty("--accent", `var(--${activeSubject})`);
     document.documentElement.style.setProperty("--accent-light", `var(--${activeSubject}-light)`);
-    updateBackgroundElements();
+    if (lastDoodleSubject !== activeSubject) {
+      updateBackgroundElements();
+      lastDoodleSubject = activeSubject;
+    }
 
-    const subj = SYLLABUS[activeSubject];
+    const paperSwitcher = document.getElementById("paperSwitcher");
+    if (paperSwitcher) {
+      paperSwitcher.classList.toggle("visible", activeSubject === "math");
+    }
+
+    const paperMetaLabel = document.getElementById("paperMetaLabel");
+    if (paperMetaLabel) {
+      paperMetaLabel.textContent = (activeSubject === "math" && activeMathPaper === "1")
+        ? "HSC · 1ST PAPER"
+        : "HSC · 2ND PAPER";
+    }
+
+    const syllabusKey = activeSubject === "math" ? "math" + activeMathPaper : activeSubject;
+    const subj = SYLLABUS[syllabusKey];
     const panel = document.getElementById("panel");
     panel.innerHTML = "";
 
     const query = currentSearchQuery.toLowerCase();
     const fragment = document.createDocumentFragment();
 
-    subj.chapters.forEach((ch, idx) => {
-      const code = subj.prefix + "-" + String(idx + 1).padStart(2, "0");
+    subj.chapters.forEach((ch) => {
+      const code = subj.prefix + "-" + String(ch.num).padStart(2, "0");
       
       const filteredSheets = ch.sheets.filter(s => s.title.toLowerCase().includes(query));
       const isChapterMatch = ch.bn.includes(query) || ch.en.toLowerCase().includes(query);
@@ -935,6 +1013,19 @@
       if (activeSubject === tab.dataset.subject) return;
       activeSubject = tab.dataset.subject;
       document.querySelectorAll(".subject-tab").forEach(t => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+      document.getElementById("searchInput").value = "";
+      currentSearchQuery = "";
+      renderPanel();
+    });
+  });
+
+  // Paper Tabs Logic (Higher Math 1st / 2nd Paper)
+  document.querySelectorAll(".paper-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      triggerHaptic(40);
+      if (activeMathPaper === tab.dataset.paper) return;
+      activeMathPaper = tab.dataset.paper;
+      document.querySelectorAll(".paper-tab").forEach(t => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
       document.getElementById("searchInput").value = "";
       currentSearchQuery = "";
       renderPanel();
