@@ -516,7 +516,7 @@
 
   <!-- Spatial Metadata Bar -->
   <div class="top-meta-bar">
-    <span class="mono" id="paperMetaLabel">HSC · 2ND PAPER</span>
+    <span class="mono">HSC</span>
     <span class="mono">Made by Zephyrizz</span>
   </div>
 
@@ -555,11 +555,11 @@
 
     <!-- Paper Switcher (Shown for Higher Math) -->
     <div class="paper-switcher" id="paperSwitcher" role="tablist" aria-label="Higher Math Paper">
-      <button class="paper-tab" data-paper="1" role="tab" aria-selected="false">
+      <button class="paper-tab" data-paper="1" role="tab" aria-selected="true">
         <span class="bn">১ম পত্র</span>
         <span class="en-label">· 1st Paper</span>
       </button>
-      <button class="paper-tab" data-paper="2" role="tab" aria-selected="true">
+      <button class="paper-tab" data-paper="2" role="tab" aria-selected="false">
         <span class="bn">২য় পত্র</span>
         <span class="en-label">· 2nd Paper</span>
       </button>
@@ -683,7 +683,7 @@
 
   let SYLLABUS = JSON.parse(JSON.stringify(BASE_SYLLABUS));
   let activeSubject = "physics";
-  let activeMathPaper = "2";
+  let activeMathPaper = "1";
   let lastDoodleSubject = null;
   let currentSearchQuery = "";
   let filterSheetsOnly = false;
@@ -851,13 +851,6 @@
     const paperSwitcher = document.getElementById("paperSwitcher");
     if (paperSwitcher) {
       paperSwitcher.classList.toggle("visible", activeSubject === "math");
-    }
-
-    const paperMetaLabel = document.getElementById("paperMetaLabel");
-    if (paperMetaLabel) {
-      paperMetaLabel.textContent = (activeSubject === "math" && activeMathPaper === "1")
-        ? "HSC · 1ST PAPER"
-        : "HSC · 2ND PAPER";
     }
 
     const syllabusKey = activeSubject === "math" ? "math" + activeMathPaper : activeSubject;
