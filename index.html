@@ -2,7 +2,7 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="viewport" id="metaViewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" id="metaThemeColor">
 
 <!-- Native App Experience Meta Tags -->
@@ -81,6 +81,7 @@
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
     background-color: var(--bg-app);
+    touch-action: pan-x pan-y;
   }
   
   body {
@@ -91,6 +92,7 @@
     min-height: 100dvh;
     padding-bottom: env(safe-area-inset-bottom);
     transition: background-color 0.3s ease, color 0.3s ease;
+    touch-action: pan-x pan-y;
   }
 
   .bn { font-family: 'Noto Sans Bengali', sans-serif; }
@@ -467,24 +469,60 @@
 
   .pdf-header {
     display: flex; justify-content: space-between; align-items: center;
-    padding: 12px 20px;
+    padding: 12px 16px;
     background: var(--bg-surface);
     border-radius: inherit;
     border-bottom: 1px solid var(--border);
+    touch-action: pan-x pan-y;
   }
-  .pdf-title { font-weight: 600; font-size: 0.95rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60vw; }
+  .pdf-title { flex: 1; min-width: 0; margin-right: 8px; font-weight: 600; font-size: 0.95rem; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   
-  .pdf-actions { display: flex; align-items: center; gap: 8px; }
+  .pdf-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .pdf-zoom-controls {
+    display: inline-flex; align-items: center;
+    background: var(--bg-surface-hover);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .btn-zoom {
+    background: transparent; border: none;
+    color: var(--text-main);
+    height: 32px; min-width: 30px;
+    padding: 0 6px;
+    border-radius: 999px;
+    display: grid; place-items: center;
+    font-size: 0.8rem; font-weight: 600; font-family: inherit;
+    cursor: pointer; transition: background 0.15s ease, opacity 0.15s ease;
+  }
+  .btn-zoom:hover:not(:disabled) { background: var(--border); }
+  .btn-zoom:disabled { opacity: 0.35; cursor: default; }
+  .btn-zoom-reset { min-width: 46px; font-variant-numeric: tabular-nums; }
   .btn-icon {
     background: var(--bg-surface-hover); border: none;
-    width: 40px; height: 40px; border-radius: 50%;
+    width: 38px; height: 38px; border-radius: 50%;
     display: grid; place-items: center; color: var(--text-main);
     cursor: pointer; transition: background 0.2s ease;
   }
   .btn-icon:hover { background: var(--border); }
   
-  .pdf-frame-wrapper { flex: 1; width: 100%; position: relative; background: var(--bg-app); }
-  .pdf-frame-wrapper iframe { width: 100%; height: 100%; border: none; position: absolute; inset: 0; }
+  .pdf-frame-wrapper {
+    flex: 1; width: 100%; position: relative;
+    background: var(--bg-app);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y pinch-zoom;
+  }
+  .pdf-zoom-stage {
+    width: 100%; height: 100%;
+    position: relative;
+  }
+  .pdf-zoom-stage iframe {
+    width: 100%; height: 100%;
+    border: none; display: block;
+    transform-origin: 0 0;
+  }
 
   /* Skeleton Loading */
   .skeleton-card {
@@ -589,6 +627,11 @@
       <div class="pdf-header">
         <div class="pdf-title" id="viewerTitle">Document Preview</div>
         <div class="pdf-actions">
+          <div class="pdf-zoom-controls" role="group" aria-label="PDF Zoom">
+            <button type="button" class="btn-zoom" id="pdfZoomOutBtn" aria-label="Zoom out" disabled>−</button>
+            <button type="button" class="btn-zoom btn-zoom-reset" id="pdfZoomResetBtn" aria-label="Reset zoom">100%</button>
+            <button type="button" class="btn-zoom" id="pdfZoomInBtn" aria-label="Zoom in">+</button>
+          </div>
           <button class="btn-icon" id="fullscreenViewerBtn" aria-label="Toggle Fullscreen">
             <!-- Maximize Icon -->
             <svg id="icon-maximize" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -604,8 +647,10 @@
           </button>
         </div>
       </div>
-      <div class="pdf-frame-wrapper">
-        <iframe id="pdfFrame" src="" title="Document Preview"></iframe>
+      <div class="pdf-frame-wrapper" id="pdfFrameWrapper">
+        <div class="pdf-zoom-stage" id="pdfZoomStage">
+          <iframe id="pdfFrame" src="" title="Document Preview" allowfullscreen></iframe>
+        </div>
       </div>
     </div>
   </div>
@@ -623,7 +668,7 @@
 
   // --- Global Haptic Event Delegator (For Mobile) ---
   document.body.addEventListener('touchstart', (e) => {
-    const hapticTarget = e.target.closest('.subject-tab, .paper-tab, .filter-pill, .chapter-header, .btn, .theme-toggle, .btn-icon');
+    const hapticTarget = e.target.closest('.subject-tab, .paper-tab, .filter-pill, .chapter-header, .btn, .theme-toggle, .btn-icon, .btn-zoom');
     if (hapticTarget && 'vibrate' in navigator) {
       try { navigator.vibrate(40); } catch (err) {}
     }
@@ -955,16 +1000,63 @@
     renderPanel();
   });
 
-  // Modal PDF Viewer & Fullscreen Logic
+  // Modal PDF Viewer, Zoom & Fullscreen Logic
   const pdfModal = document.getElementById("pdfModal");
   const pdfModalContent = document.querySelector(".pdf-modal-content");
+  const pdfFrameWrapper = document.getElementById("pdfFrameWrapper");
+  const pdfZoomStage = document.getElementById("pdfZoomStage");
   const pdfFrame = document.getElementById("pdfFrame");
   const viewerTitle = document.getElementById("viewerTitle");
+  const viewportMeta = document.getElementById("metaViewport");
+  const pdfZoomOutBtn = document.getElementById("pdfZoomOutBtn");
+  const pdfZoomResetBtn = document.getElementById("pdfZoomResetBtn");
+  const pdfZoomInBtn = document.getElementById("pdfZoomInBtn");
   
   const iconMaximize = document.getElementById("icon-maximize");
   const iconMinimize = document.getElementById("icon-minimize");
 
+  const VIEWPORT_UI = "width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover";
+  const VIEWPORT_PDF = "width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover";
+  const PDF_ZOOM_STEP = 0.25;
+  const PDF_ZOOM_MIN = 1;
+  const PDF_ZOOM_MAX = 3;
+  let pdfZoom = 1;
+
+  function setPdfZoom(nextZoom) {
+    const prevZoom = pdfZoom;
+    pdfZoom = Math.min(PDF_ZOOM_MAX, Math.max(PDF_ZOOM_MIN, Math.round(nextZoom * 100) / 100));
+
+    const viewW = pdfFrameWrapper.clientWidth;
+    const viewH = pdfFrameWrapper.clientHeight;
+    const centerX = (pdfFrameWrapper.scrollLeft + viewW / 2) / prevZoom;
+    const centerY = (pdfFrameWrapper.scrollTop + viewH / 2) / prevZoom;
+
+    if (pdfZoom === 1) {
+      pdfZoomStage.style.width = "100%";
+      pdfZoomStage.style.height = "100%";
+      pdfFrame.style.width = "100%";
+      pdfFrame.style.height = "100%";
+      pdfFrame.style.transform = "";
+      pdfFrameWrapper.scrollLeft = 0;
+      pdfFrameWrapper.scrollTop = 0;
+    } else {
+      pdfZoomStage.style.width = (pdfZoom * 100) + "%";
+      pdfZoomStage.style.height = (pdfZoom * 100) + "%";
+      pdfFrame.style.width = (100 / pdfZoom) + "%";
+      pdfFrame.style.height = (100 / pdfZoom) + "%";
+      pdfFrame.style.transform = `scale(${pdfZoom})`;
+      pdfFrameWrapper.scrollLeft = Math.max(0, centerX * pdfZoom - viewW / 2);
+      pdfFrameWrapper.scrollTop = Math.max(0, centerY * pdfZoom - viewH / 2);
+    }
+
+    pdfZoomResetBtn.textContent = Math.round(pdfZoom * 100) + "%";
+    pdfZoomOutBtn.disabled = pdfZoom <= PDF_ZOOM_MIN;
+    pdfZoomInBtn.disabled = pdfZoom >= PDF_ZOOM_MAX;
+  }
+
   function openPdfModal(url, title) {
+    if (viewportMeta) viewportMeta.setAttribute("content", VIEWPORT_PDF);
+    setPdfZoom(1);
     pdfFrame.src = url;
     viewerTitle.textContent = title || "Document Preview";
     pdfModal.classList.add("open");
@@ -972,9 +1064,11 @@
   }
 
   function closePdfModal() {
+    if (viewportMeta) viewportMeta.setAttribute("content", VIEWPORT_UI);
     pdfModal.classList.remove("open");
     document.body.style.overflow = "";
-    setTimeout(() => { 
+    setTimeout(() => {
+      setPdfZoom(1);
       pdfFrame.src = ""; 
       if (pdfModalContent.classList.contains("fullscreen")) toggleFullscreen();
     }, 300);
@@ -987,6 +1081,21 @@
     iconMaximize.style.display = isFull ? "none" : "block";
     iconMinimize.style.display = isFull ? "block" : "none";
   }
+
+  pdfZoomInBtn.addEventListener("click", () => {
+    triggerHaptic(30);
+    setPdfZoom(pdfZoom + PDF_ZOOM_STEP);
+  });
+
+  pdfZoomOutBtn.addEventListener("click", () => {
+    triggerHaptic(30);
+    setPdfZoom(pdfZoom - PDF_ZOOM_STEP);
+  });
+
+  pdfZoomResetBtn.addEventListener("click", () => {
+    triggerHaptic(30);
+    setPdfZoom(1);
+  });
 
   document.getElementById("closeViewerBtn").addEventListener("click", () => {
     triggerHaptic(30);
