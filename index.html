@@ -377,10 +377,17 @@
   .chapter-title-bn { font-size: 1.1rem; font-weight: 700; display: block; }
   .chapter-title-en { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
   
-  /* Sheet Count Badge */
+  /* Sheet Count & Formula Badges */
+  .chapter-badges { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .sheet-count {
     font-size: 0.75rem; font-weight: 600;
     background: var(--border); color: var(--text-muted);
+    padding: 4px 8px; border-radius: 6px;
+    white-space: nowrap;
+  }
+  .formula-badge {
+    font-size: 0.72rem; font-weight: 700;
+    background: var(--accent-light); color: var(--accent);
     padding: 4px 8px; border-radius: 6px;
     white-space: nowrap;
   }
@@ -425,6 +432,16 @@
   }
 
   .sheet-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .sheet-item.formula-item {
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+    background: color-mix(in srgb, var(--accent) 6%, var(--bg-surface));
+  }
+  .sheet-sub {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
   .btn {
     padding: 8px 14px; border-radius: 8px;
     font-size: 0.85rem; font-weight: 600;
@@ -518,10 +535,148 @@
     width: 100%; height: 100%;
     position: relative;
   }
+  .pdf-zoom-stage.hidden { display: none; }
   .pdf-zoom-stage iframe {
     width: 100%; height: 100%;
     border: none; display: block;
     transform-origin: 0 0;
+  }
+
+  /* Integrated Formula Sheet Viewer */
+  .formula-sheet {
+    display: none;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 20px 16px 36px;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--text-main);
+  }
+  .formula-sheet.active { display: block; }
+  .fs-hero {
+    padding: 1.5em 1.6em;
+    margin-bottom: 1em;
+    border-radius: 1.1em;
+    color: #fff;
+    background: linear-gradient(135deg, #17366f, #2865c8);
+    box-shadow: var(--shadow-md);
+  }
+  .fs-eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.72em;
+    font-weight: 700;
+    opacity: 0.85;
+  }
+  .fs-hero h2 {
+    font-size: clamp(1.35em, 4vw, 1.9em);
+    line-height: 1.2;
+    margin: 0.3em 0;
+    color: #fff;
+  }
+  .fs-hero p { margin: 0; font-size: 0.92em; color: #e4edff; }
+  .fs-note {
+    padding: 0.75em 1em;
+    margin-bottom: 1em;
+    border: 1px solid #f3e2b9;
+    border-radius: 0.75em;
+    background: #fff8e8;
+    color: #74531a;
+    font-size: 0.9em;
+  }
+  html[data-theme="dark"] .fs-note {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.35);
+    color: #fde68a;
+  }
+  .fs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9em;
+  }
+  .fs-card {
+    padding: 1.1em 1.2em;
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 0.95em;
+    box-shadow: var(--shadow-sm);
+  }
+  .fs-card.wide { grid-column: 1 / -1; }
+  .fs-card h3 {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.55em;
+    margin: 0 0 0.75em;
+    font-size: 1.02em;
+    color: #2457c5;
+  }
+  html[data-theme="dark"] .fs-card h3 { color: #60a5fa; }
+  .fs-num {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 1.7em;
+    width: 1.7em;
+    height: 1.7em;
+    border-radius: 0.5em;
+    background: #edf3ff;
+    color: #2457c5;
+    font-size: 0.8em;
+    font-weight: 800;
+  }
+  html[data-theme="dark"] .fs-num {
+    background: rgba(59, 130, 246, 0.2);
+    color: #93c5fd;
+  }
+  .fs-pill {
+    padding: 0.2em 0.65em;
+    border-radius: 99px;
+    background: #eaf7f5;
+    color: #08756e;
+    font-size: 0.68em;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  html[data-theme="dark"] .fs-pill {
+    background: rgba(20, 184, 166, 0.18);
+    color: #5eead4;
+  }
+  .fs-formula {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.18em;
+    min-height: 2.9em;
+    margin: 0.48em 0;
+    padding: 0.58em 0.75em;
+    border: 1px solid color-mix(in srgb, #2457c5 16%, var(--border));
+    border-radius: 0.6em;
+    background: color-mix(in srgb, #2457c5 4%, var(--bg-app));
+    text-align: center;
+    font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif;
+    font-size: 1.1em;
+    color: var(--text-main);
+  }
+  .fs-math { white-space: nowrap; }
+  .fs-frac {
+    display: inline-flex;
+    vertical-align: middle;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+    line-height: 1.15;
+    margin: 0 0.12em;
+  }
+  .fs-frac .top { padding: 0 0.18em 0.12em; border-bottom: 1px solid currentColor; }
+  .fs-frac .bottom { padding: 0.12em 0.18em 0; }
+  .fs-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5em; }
+  .fs-sub { margin: 0.25em 0 0; color: var(--text-muted); font-size: 0.85em; }
+  .fs-footer { text-align: center; padding: 1.2em 0.5em 0.2em; color: var(--text-muted); font-size: 0.8em; }
+  @media (max-width: 650px) {
+    .fs-grid, .fs-two { grid-template-columns: 1fr; }
+    .fs-card.wide { grid-column: auto; }
   }
 
   /* Skeleton Loading */
@@ -542,6 +697,8 @@
     .filter-pill { padding: 12px 16px; justify-content: center; }
     .sheet-item { flex-direction: column; align-items: stretch; gap: 12px; }
     .sheet-actions { display: grid; grid-template-columns: 1fr 1fr; }
+    .sheet-actions.single { grid-template-columns: 1fr; }
+    .chapter-badges { flex-direction: column; align-items: flex-end; gap: 4px; }
     .btn { justify-content: center; }
     .pdf-modal-content { height: 96dvh; }
   }
@@ -651,6 +808,7 @@
         <div class="pdf-zoom-stage" id="pdfZoomStage">
           <iframe id="pdfFrame" src="" title="Document Preview" allowfullscreen></iframe>
         </div>
+        <div class="formula-sheet" id="formulaContainer" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -704,7 +862,7 @@
     math1: {
       label: "উচ্চতর গণিত ১ম পত্র", labelEn: "Higher Math 1st Paper", prefix: "HM1",
       chapters: [
-        { num: 7, bn: "সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত", en: "Trigonometric Ratios of Associated Angles", sheets: [] },
+        { num: 7, bn: "সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত", en: "Trigonometric Ratios of Associated Angles", formulaId: "trigonometry", sheets: [] },
         { num: 9, bn: "অন্তরীকরণ", en: "Differentiation", sheets: [] },
         { num: 10, bn: "যোগজীকরণ", en: "Integration", sheets: [] }
       ]
@@ -723,6 +881,104 @@
         { num: 9, bn: "সমতলে বস্তুকণার গতি", en: "Motion of Particles in a Plane", sheets: [] },
         { num: 10, bn: "সম্ভাবনা", en: "Probability", sheets: [] }
       ]
+    }
+  };
+
+  const FORMULAS_DATA = {
+    trigonometry: {
+      title: "Trigonometry Formula Sheet",
+      subtitle: "10 essential sections · HSC quick revision",
+      keywords: "formula formulas trigonometry identities sin cos tan cot sec cosec double half triple allied radian degree সূত্র সূত্রাবলি",
+      html: `
+        <div class="fs-hero">
+          <div class="fs-eyebrow">Higher Secondary Certificate · Mathematics</div>
+          <h2>Trigonometry Formula Sheet</h2>
+          <p>The most important formulas to memorize for HSC exams</p>
+        </div>
+        <div class="fs-note"><strong>Revision tip:</strong> Memorize the three fundamental identities first, then the compound-angle and double-angle formulas. They are the foundation for many trigonometry problems.</div>
+        <div class="fs-grid">
+          <section class="fs-card wide">
+            <h3><span class="fs-num">1</span> Fundamental identities <span class="fs-pill">Must know</span></h3>
+            <div class="fs-formula"><span class="fs-math">sin<sup>2</sup> θ + cos<sup>2</sup> θ = 1</span></div>
+            <div class="fs-two">
+              <div class="fs-formula">1 + tan<sup>2</sup> θ = sec<sup>2</sup> θ</div>
+              <div class="fs-formula">1 + cot<sup>2</sup> θ = cosec<sup>2</sup> θ</div>
+              <div class="fs-formula">tan θ = <span class="fs-frac"><span class="top">sin θ</span><span class="bottom">cos θ</span></span></div>
+              <div class="fs-formula">cot θ = <span class="fs-frac"><span class="top">cos θ</span><span class="bottom">sin θ</span></span></div>
+            </div>
+          </section>
+          <section class="fs-card wide">
+            <h3><span class="fs-num">2</span> Compound-angle formulas <span class="fs-pill">High priority</span></h3>
+            <div class="fs-formula">sin(A + B) = sin A cos B + cos A sin B</div>
+            <div class="fs-formula">sin(A − B) = sin A cos B − cos A sin B</div>
+            <div class="fs-formula">cos(A + B) = cos A cos B − sin A sin B</div>
+            <div class="fs-formula">cos(A − B) = cos A cos B + sin A sin B</div>
+            <div class="fs-formula">tan(A + B) = <span class="fs-frac"><span class="top">tan A + tan B</span><span class="bottom">1 − tan A tan B</span></span></div>
+            <div class="fs-formula">tan(A − B) = <span class="fs-frac"><span class="top">tan A − tan B</span><span class="bottom">1 + tan A tan B</span></span></div>
+          </section>
+          <section class="fs-card">
+            <h3><span class="fs-num">3</span> Double-angle formulas</h3>
+            <div class="fs-formula">sin 2A = 2 sin A cos A</div>
+            <div class="fs-formula">cos 2A = cos<sup>2</sup>A − sin<sup>2</sup>A</div>
+            <div class="fs-formula">cos 2A = 1 − 2 sin<sup>2</sup>A</div>
+            <div class="fs-formula">cos 2A = 2 cos<sup>2</sup>A − 1</div>
+            <div class="fs-formula">tan 2A = <span class="fs-frac"><span class="top">2 tan A</span><span class="bottom">1 − tan<sup>2</sup>A</span></span></div>
+          </section>
+          <section class="fs-card">
+            <h3><span class="fs-num">4</span> Triple-angle formulas</h3>
+            <div class="fs-formula">sin 3A = 3 sin A − 4 sin<sup>3</sup>A</div>
+            <div class="fs-formula">cos 3A = 4 cos<sup>3</sup>A − 3 cos A</div>
+            <div class="fs-formula">tan 3A = <span class="fs-frac"><span class="top">3 tan A − tan<sup>3</sup>A</span><span class="bottom">1 − 3 tan<sup>2</sup>A</span></span></div>
+          </section>
+          <section class="fs-card">
+            <h3><span class="fs-num">5</span> Half-angle formulas</h3>
+            <div class="fs-formula">sin<sup>2</sup><span class="fs-math">(</span><span class="fs-frac"><span class="top">A</span><span class="bottom">2</span></span><span class="fs-math">)</span> = <span class="fs-frac"><span class="top">1 − cos A</span><span class="bottom">2</span></span></div>
+            <div class="fs-formula">cos<sup>2</sup><span class="fs-math">(</span><span class="fs-frac"><span class="top">A</span><span class="bottom">2</span></span><span class="fs-math">)</span> = <span class="fs-frac"><span class="top">1 + cos A</span><span class="bottom">2</span></span></div>
+            <div class="fs-formula">tan <span class="fs-math">(</span><span class="fs-frac"><span class="top">A</span><span class="bottom">2</span></span><span class="fs-math">)</span> = <span class="fs-frac"><span class="top">sin A</span><span class="bottom">1 + cos A</span></span></div>
+            <div class="fs-formula">tan <span class="fs-math">(</span><span class="fs-frac"><span class="top">A</span><span class="bottom">2</span></span><span class="fs-math">)</span> = <span class="fs-frac"><span class="top">1 − cos A</span><span class="bottom">sin A</span></span></div>
+          </section>
+          <section class="fs-card">
+            <h3><span class="fs-num">6</span> Product-to-sum</h3>
+            <div class="fs-formula">2 sin A cos B = sin(A + B) + sin(A − B)</div>
+            <div class="fs-formula">2 cos A sin B = sin(A + B) − sin(A − B)</div>
+            <div class="fs-formula">2 cos A cos B = cos(A + B) + cos(A − B)</div>
+            <div class="fs-formula">2 sin A sin B = cos(A − B) − cos(A + B)</div>
+          </section>
+          <section class="fs-card wide">
+            <h3><span class="fs-num">7</span> Sum-to-product</h3>
+            <div class="fs-two">
+              <div class="fs-formula">sin A + sin B = 2 sin <span class="fs-math">(</span><span class="fs-frac"><span class="top">A + B</span><span class="bottom">2</span></span><span class="fs-math">)</span> cos <span class="fs-math">(</span><span class="fs-frac"><span class="top">A − B</span><span class="bottom">2</span></span><span class="fs-math">)</span></div>
+              <div class="fs-formula">sin A − sin B = 2 cos <span class="fs-math">(</span><span class="fs-frac"><span class="top">A + B</span><span class="bottom">2</span></span><span class="fs-math">)</span> sin <span class="fs-math">(</span><span class="fs-frac"><span class="top">A − B</span><span class="bottom">2</span></span><span class="fs-math">)</span></div>
+              <div class="fs-formula">cos A + cos B = 2 cos <span class="fs-math">(</span><span class="fs-frac"><span class="top">A + B</span><span class="bottom">2</span></span><span class="fs-math">)</span> cos <span class="fs-math">(</span><span class="fs-frac"><span class="top">A − B</span><span class="bottom">2</span></span><span class="fs-math">)</span></div>
+              <div class="fs-formula">cos A − cos B = −2 sin <span class="fs-math">(</span><span class="fs-frac"><span class="top">A + B</span><span class="bottom">2</span></span><span class="fs-math">)</span> sin <span class="fs-math">(</span><span class="fs-frac"><span class="top">A − B</span><span class="bottom">2</span></span><span class="fs-math">)</span></div>
+            </div>
+          </section>
+          <section class="fs-card">
+            <h3><span class="fs-num">8</span> General solutions</h3>
+            <div class="fs-formula">sin θ = sin α<br>θ = nπ + (−1)<sup>n</sup>α</div>
+            <div class="fs-formula">cos θ = cos α<br>θ = 2nπ ± α</div>
+            <div class="fs-formula">tan θ = tan α<br>θ = nπ + α</div>
+            <p class="fs-sub">Here n ∈ ℤ (any integer). Angles are in radians.</p>
+          </section>
+          <section class="fs-card">
+            <h3><span class="fs-num">9</span> Allied &amp; complementary angles</h3>
+            <div class="fs-formula">sin(90° − θ) = cos θ</div>
+            <div class="fs-formula">cos(90° − θ) = sin θ</div>
+            <div class="fs-formula">tan(90° − θ) = cot θ</div>
+            <div class="fs-formula">sin(180° − θ) = sin θ</div>
+            <div class="fs-formula">cos(180° − θ) = −cos θ</div>
+            <div class="fs-formula">tan(180° + θ) = tan θ</div>
+          </section>
+          <section class="fs-card wide">
+            <h3><span class="fs-num">10</span> Degree–radian conversion</h3>
+            <div class="fs-two">
+              <div class="fs-formula"><strong>180° = π radians</strong></div>
+              <div class="fs-formula">Radians = Degrees × <span class="fs-frac"><span class="top">π</span><span class="bottom">180</span></span></div>
+            </div>
+          </section>
+        </div>
+        <div class="fs-footer">HSC Mathematics · Trigonometry · Quick revision formula sheet</div>
+      `
     }
   };
 
@@ -908,9 +1164,14 @@
 
     subj.chapters.forEach((ch) => {
       const code = subj.prefix + "-" + String(ch.num).padStart(2, "0");
+      const formulaMeta = ch.formulaId ? FORMULAS_DATA[ch.formulaId] : null;
       
       const filteredSheets = ch.sheets.filter(s => s.title.toLowerCase().includes(query));
-      const isChapterMatch = ch.bn.includes(query) || ch.en.toLowerCase().includes(query);
+      const isFormulaMatch = formulaMeta && (
+        formulaMeta.title.toLowerCase().includes(query) ||
+        formulaMeta.keywords.includes(query)
+      );
+      const isChapterMatch = ch.bn.includes(query) || ch.en.toLowerCase().includes(query) || isFormulaMatch;
       
       if (query && !isChapterMatch && filteredSheets.length === 0) return;
       if (filterSheetsOnly && ch.sheets.length === 0) return;
@@ -929,7 +1190,10 @@
             <span class="chapter-title-bn bn">${ch.bn}</span>
             <span class="chapter-title-en">${ch.en}</span>
           </div>
-          <span class="sheet-count">${sheetCount} sheet${sheetCount !== 1 ? 's' : ''}</span>
+          <div class="chapter-badges">
+            ${formulaMeta ? '<span class="formula-badge">Formulas</span>' : ''}
+            <span class="sheet-count">${sheetCount} sheet${sheetCount !== 1 ? 's' : ''}</span>
+          </div>
           <svg class="chapter-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
         </summary>
         <div class="chapter-content">
@@ -939,8 +1203,37 @@
 
       const list = details.querySelector(".sheet-list");
 
+      if (formulaMeta) {
+        const fItem = document.createElement("div");
+        fItem.className = "sheet-item formula-item";
+        fItem.innerHTML = `
+          <div class="sheet-info">
+            <div class="sheet-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4H6l6 8-6 8h12"></path></svg>
+            </div>
+            <div class="sheet-text">
+              <span class="sheet-name">${formulaMeta.title}</span>
+              <span class="sheet-sub">${formulaMeta.subtitle}</span>
+            </div>
+          </div>
+          <div class="sheet-actions single">
+            <button type="button" class="btn btn-primary btn-formulas">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg> View Formulas
+            </button>
+          </div>
+        `;
+        fItem.querySelector(".btn-formulas").addEventListener("click", () => {
+          triggerHaptic(30);
+          openFormulaModal(ch.formulaId);
+        });
+        list.appendChild(fItem);
+      }
+
       if (sheetCount === 0) {
-        list.innerHTML = `<div class="empty-state bn">কোনো লেকচার শীট পাওয়া যায়নি।</div>`;
+        const empty = document.createElement("div");
+        empty.className = "empty-state bn";
+        empty.textContent = "কোনো লেকচার শীট পাওয়া যায়নি।";
+        list.appendChild(empty);
       } else {
         sheetsToRender.forEach(s => {
           const previewUrl = getPreviewUrl(s.driveUrl);
@@ -1000,12 +1293,13 @@
     renderPanel();
   });
 
-  // Modal PDF Viewer, Zoom & Fullscreen Logic
+  // Modal PDF & Formula Viewer, Zoom & Fullscreen Logic
   const pdfModal = document.getElementById("pdfModal");
   const pdfModalContent = document.querySelector(".pdf-modal-content");
   const pdfFrameWrapper = document.getElementById("pdfFrameWrapper");
   const pdfZoomStage = document.getElementById("pdfZoomStage");
   const pdfFrame = document.getElementById("pdfFrame");
+  const formulaContainer = document.getElementById("formulaContainer");
   const viewerTitle = document.getElementById("viewerTitle");
   const viewportMeta = document.getElementById("metaViewport");
   const pdfZoomOutBtn = document.getElementById("pdfZoomOutBtn");
@@ -1021,32 +1315,37 @@
   const PDF_ZOOM_MIN = 1;
   const PDF_ZOOM_MAX = 3;
   let pdfZoom = 1;
+  let viewerMode = "pdf";
 
   function setPdfZoom(nextZoom) {
     const prevZoom = pdfZoom;
     pdfZoom = Math.min(PDF_ZOOM_MAX, Math.max(PDF_ZOOM_MIN, Math.round(nextZoom * 100) / 100));
 
-    const viewW = pdfFrameWrapper.clientWidth;
-    const viewH = pdfFrameWrapper.clientHeight;
-    const centerX = (pdfFrameWrapper.scrollLeft + viewW / 2) / prevZoom;
-    const centerY = (pdfFrameWrapper.scrollTop + viewH / 2) / prevZoom;
-
-    if (pdfZoom === 1) {
-      pdfZoomStage.style.width = "100%";
-      pdfZoomStage.style.height = "100%";
-      pdfFrame.style.width = "100%";
-      pdfFrame.style.height = "100%";
-      pdfFrame.style.transform = "";
-      pdfFrameWrapper.scrollLeft = 0;
-      pdfFrameWrapper.scrollTop = 0;
+    if (viewerMode === "formula") {
+      formulaContainer.style.fontSize = (16 * pdfZoom) + "px";
     } else {
-      pdfZoomStage.style.width = (pdfZoom * 100) + "%";
-      pdfZoomStage.style.height = (pdfZoom * 100) + "%";
-      pdfFrame.style.width = (100 / pdfZoom) + "%";
-      pdfFrame.style.height = (100 / pdfZoom) + "%";
-      pdfFrame.style.transform = `scale(${pdfZoom})`;
-      pdfFrameWrapper.scrollLeft = Math.max(0, centerX * pdfZoom - viewW / 2);
-      pdfFrameWrapper.scrollTop = Math.max(0, centerY * pdfZoom - viewH / 2);
+      const viewW = pdfFrameWrapper.clientWidth;
+      const viewH = pdfFrameWrapper.clientHeight;
+      const centerX = (pdfFrameWrapper.scrollLeft + viewW / 2) / prevZoom;
+      const centerY = (pdfFrameWrapper.scrollTop + viewH / 2) / prevZoom;
+
+      if (pdfZoom === 1) {
+        pdfZoomStage.style.width = "100%";
+        pdfZoomStage.style.height = "100%";
+        pdfFrame.style.width = "100%";
+        pdfFrame.style.height = "100%";
+        pdfFrame.style.transform = "";
+        pdfFrameWrapper.scrollLeft = 0;
+        pdfFrameWrapper.scrollTop = 0;
+      } else {
+        pdfZoomStage.style.width = (pdfZoom * 100) + "%";
+        pdfZoomStage.style.height = (pdfZoom * 100) + "%";
+        pdfFrame.style.width = (100 / pdfZoom) + "%";
+        pdfFrame.style.height = (100 / pdfZoom) + "%";
+        pdfFrame.style.transform = `scale(${pdfZoom})`;
+        pdfFrameWrapper.scrollLeft = Math.max(0, centerX * pdfZoom - viewW / 2);
+        pdfFrameWrapper.scrollTop = Math.max(0, centerY * pdfZoom - viewH / 2);
+      }
     }
 
     pdfZoomResetBtn.textContent = Math.round(pdfZoom * 100) + "%";
@@ -1055,10 +1354,31 @@
   }
 
   function openPdfModal(url, title) {
+    viewerMode = "pdf";
+    formulaContainer.classList.remove("active");
+    formulaContainer.innerHTML = "";
+    pdfZoomStage.classList.remove("hidden");
     if (viewportMeta) viewportMeta.setAttribute("content", VIEWPORT_PDF);
     setPdfZoom(1);
     pdfFrame.src = url;
     viewerTitle.textContent = title || "Document Preview";
+    pdfModal.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function openFormulaModal(formulaId) {
+    const formulaMeta = FORMULAS_DATA[formulaId];
+    if (!formulaMeta) return;
+    viewerMode = "formula";
+    pdfFrame.src = "";
+    pdfZoomStage.classList.add("hidden");
+    formulaContainer.innerHTML = formulaMeta.html;
+    formulaContainer.classList.add("active");
+    if (viewportMeta) viewportMeta.setAttribute("content", VIEWPORT_PDF);
+    setPdfZoom(1);
+    pdfFrameWrapper.scrollTop = 0;
+    pdfFrameWrapper.scrollLeft = 0;
+    viewerTitle.textContent = formulaMeta.title;
     pdfModal.classList.add("open");
     document.body.style.overflow = "hidden";
   }
@@ -1069,7 +1389,10 @@
     document.body.style.overflow = "";
     setTimeout(() => {
       setPdfZoom(1);
-      pdfFrame.src = ""; 
+      pdfFrame.src = "";
+      formulaContainer.classList.remove("active");
+      formulaContainer.innerHTML = "";
+      pdfZoomStage.classList.remove("hidden");
       if (pdfModalContent.classList.contains("fullscreen")) toggleFullscreen();
     }, 300);
   }
