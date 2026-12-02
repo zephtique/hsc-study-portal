@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lecture-binder-v10';
+const CACHE_NAME = 'lecture-binder-v11';
 const STATIC_ASSETS = [
   './',
   './index.html',
