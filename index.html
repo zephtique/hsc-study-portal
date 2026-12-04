@@ -31,6 +31,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
 
 <style>
   :root {
@@ -647,7 +649,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.28em;
+    gap: 0.35em;
     min-height: 3.1em;
     margin: 0.48em 0;
     padding: 0.65em 0.85em;
@@ -655,49 +657,25 @@
     border-radius: 0.65em;
     background: color-mix(in srgb, #2457c5 4%, var(--bg-app));
     text-align: center;
-    font-family: "Cambria", "Times New Roman", "Cambria Math", serif;
-    font-size: 1.12em;
-    line-height: 1.45;
     color: var(--text-main);
+    overflow-x: auto;
   }
-  .fs-line {
+  .fs-formula .katex-eq {
     display: block;
     max-width: 100%;
+    font-family: "Times New Roman", serif;
+    font-size: 1.05em;
   }
-  .fs-line-muted {
-    font-size: 0.9em;
+  .fs-formula .katex-eq.fs-line-muted {
+    font-size: 0.95em;
     color: var(--text-muted);
   }
-  .fs-formula sup {
-    font-size: 0.62em;
-    line-height: 0;
-    position: relative;
-    vertical-align: baseline;
-    top: -0.45em;
-    font-weight: 600;
+  .fs-formula .katex-display {
+    margin: 0;
   }
-  .fs-paren {
-    display: inline-block;
-    vertical-align: middle;
-    font-size: 1.55em;
-    font-weight: 300;
-    line-height: 1;
-    margin: 0 0.04em;
-    transform: translateY(-0.04em);
+  .fs-formula .katex {
+    font-size: 1.08em;
   }
-  .fs-math { white-space: nowrap; }
-  .fs-frac {
-    display: inline-flex;
-    vertical-align: middle;
-    flex-direction: column;
-    align-items: stretch;
-    text-align: center;
-    line-height: 1.2;
-    margin: 0.08em 0.18em;
-    font-size: 0.94em;
-  }
-  .fs-frac .top { padding: 0 0.26em 0.16em; border-bottom: 1.5px solid currentColor; }
-  .fs-frac .bottom { padding: 0.16em 0.26em 0; }
   .fs-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5em; }
   .fs-sub { margin: 0.25em 0 0; color: var(--text-muted); font-size: 0.85em; }
   .fs-footer { text-align: center; padding: 1.2em 0.5em 0.2em; color: var(--text-muted); font-size: 0.8em; }
@@ -916,7 +894,7 @@
       title: "Trigonometry Formula Sheet",
       subtitle: "10 essential sections · HSC quick revision",
       keywords: "formula formulas trigonometry identities sin cos tan cot sec cosec double half triple allied radian degree সূত্র সূত্রাবলি",
-      html: `
+      html: String.raw`
         <div class="fs-hero">
           <div class="fs-eyebrow">Higher Secondary Certificate · Mathematics</div>
           <h2>Trigonometry Formula Sheet</h2>
@@ -926,93 +904,93 @@
         <div class="fs-grid">
           <section class="fs-card wide">
             <h3><span class="fs-num">1</span> Fundamental identities <span class="fs-pill">Must know</span></h3>
-            <div class="fs-formula"><span class="fs-line">sin<sup>2</sup> θ + cos<sup>2</sup> θ = 1</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\sin^2\theta + \cos^2\theta = 1">sin² θ + cos² θ = 1</span></div>
             <div class="fs-two">
-              <div class="fs-formula"><span class="fs-line">1 + tan<sup>2</sup> θ = sec<sup>2</sup> θ</span></div>
-              <div class="fs-formula"><span class="fs-line">1 + cot<sup>2</sup> θ = cosec<sup>2</sup> θ</span></div>
-              <div class="fs-formula"><span class="fs-line">tan θ = <span class="fs-frac"><span class="top">sin θ</span><span class="bottom">cos θ</span></span></span></div>
-              <div class="fs-formula"><span class="fs-line">cot θ = <span class="fs-frac"><span class="top">cos θ</span><span class="bottom">sin θ</span></span></span></div>
+              <div class="fs-formula"><span class="katex-eq" data-tex="1 + \tan^2\theta = \sec^2\theta">1 + tan² θ = sec² θ</span></div>
+              <div class="fs-formula"><span class="katex-eq" data-tex="1 + \cot^2\theta = \operatorname{cosec}^2\theta">1 + cot² θ = cosec² θ</span></div>
+              <div class="fs-formula"><span class="katex-eq" data-tex="\tan\theta = \frac{\sin\theta}{\cos\theta}">tan θ = sin θ / cos θ</span></div>
+              <div class="fs-formula"><span class="katex-eq" data-tex="\cot\theta = \frac{\cos\theta}{\sin\theta}">cot θ = cos θ / sin θ</span></div>
             </div>
           </section>
           <section class="fs-card wide">
             <h3><span class="fs-num">2</span> Compound-angle formulas <span class="fs-pill">High priority</span></h3>
-            <div class="fs-formula"><span class="fs-line">sin(A + B) = sin A cos B + cos A sin B</span></div>
-            <div class="fs-formula"><span class="fs-line">sin(A − B) = sin A cos B − cos A sin B</span></div>
-            <div class="fs-formula"><span class="fs-line">cos(A + B) = cos A cos B − sin A sin B</span></div>
-            <div class="fs-formula"><span class="fs-line">cos(A − B) = cos A cos B + sin A sin B</span></div>
-            <div class="fs-formula"><span class="fs-line">tan(A + B) = <span class="fs-frac"><span class="top">tan A + tan B</span><span class="bottom">1 − tan A tan B</span></span></span></div>
-            <div class="fs-formula"><span class="fs-line">tan(A − B) = <span class="fs-frac"><span class="top">tan A − tan B</span><span class="bottom">1 + tan A tan B</span></span></span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\sin(A + B) = \sin A\cos B + \cos A\sin B">sin(A + B) = sin A cos B + cos A sin B</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\sin(A - B) = \sin A\cos B - \cos A\sin B">sin(A − B) = sin A cos B − cos A sin B</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\cos(A + B) = \cos A\cos B - \sin A\sin B">cos(A + B) = cos A cos B − sin A sin B</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\cos(A - B) = \cos A\cos B + \sin A\sin B">cos(A − B) = cos A cos B + sin A sin B</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\tan(A + B) = \frac{\tan A + \tan B}{1 - \tan A\tan B}">tan(A + B) = (tan A + tan B) / (1 − tan A tan B)</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\tan(A - B) = \frac{\tan A - \tan B}{1 + \tan A\tan B}">tan(A − B) = (tan A − tan B) / (1 + tan A tan B)</span></div>
           </section>
           <section class="fs-card">
             <h3><span class="fs-num">3</span> Double-angle formulas</h3>
-            <div class="fs-formula"><span class="fs-line">sin 2A = 2 sin A cos A</span></div>
-            <div class="fs-formula"><span class="fs-line">cos 2A = cos<sup>2</sup> A − sin<sup>2</sup> A</span></div>
-            <div class="fs-formula"><span class="fs-line">cos 2A = 1 − 2 sin<sup>2</sup> A</span></div>
-            <div class="fs-formula"><span class="fs-line">cos 2A = 2 cos<sup>2</sup> A − 1</span></div>
-            <div class="fs-formula"><span class="fs-line">tan 2A = <span class="fs-frac"><span class="top">2 tan A</span><span class="bottom">1 − tan<sup>2</sup> A</span></span></span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\sin 2A = 2\sin A\cos A">sin 2A = 2 sin A cos A</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\cos 2A = \cos^2 A - \sin^2 A">cos 2A = cos² A − sin² A</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\cos 2A = 1 - 2\sin^2 A">cos 2A = 1 − 2 sin² A</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\cos 2A = 2\cos^2 A - 1">cos 2A = 2 cos² A − 1</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\tan 2A = \frac{2\tan A}{1 - \tan^2 A}">tan 2A = 2 tan A / (1 − tan² A)</span></div>
           </section>
           <section class="fs-card">
             <h3><span class="fs-num">4</span> Triple-angle formulas</h3>
-            <div class="fs-formula"><span class="fs-line">sin 3A = 3 sin A − 4 sin<sup>3</sup> A</span></div>
-            <div class="fs-formula"><span class="fs-line">cos 3A = 4 cos<sup>3</sup> A − 3 cos A</span></div>
-            <div class="fs-formula"><span class="fs-line">tan 3A = <span class="fs-frac"><span class="top">3 tan A − tan<sup>3</sup> A</span><span class="bottom">1 − 3 tan<sup>2</sup> A</span></span></span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\sin 3A = 3\sin A - 4\sin^3 A">sin 3A = 3 sin A − 4 sin³ A</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\cos 3A = 4\cos^3 A - 3\cos A">cos 3A = 4 cos³ A − 3 cos A</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\tan 3A = \frac{3\tan A - \tan^3 A}{1 - 3\tan^2 A}">tan 3A = (3 tan A − tan³ A) / (1 − 3 tan² A)</span></div>
           </section>
           <section class="fs-card">
             <h3><span class="fs-num">5</span> Half-angle formulas</h3>
-            <div class="fs-formula"><span class="fs-line">sin<sup>2</sup><span class="fs-paren">(</span><span class="fs-frac"><span class="top">A</span><span class="bottom">2</span></span><span class="fs-paren">)</span> = <span class="fs-frac"><span class="top">1 − cos A</span><span class="bottom">2</span></span></span></div>
-            <div class="fs-formula"><span class="fs-line">cos<sup>2</sup><span class="fs-paren">(</span><span class="fs-frac"><span class="top">A</span><span class="bottom">2</span></span><span class="fs-paren">)</span> = <span class="fs-frac"><span class="top">1 + cos A</span><span class="bottom">2</span></span></span></div>
-            <div class="fs-formula"><span class="fs-line">tan<span class="fs-paren">(</span><span class="fs-frac"><span class="top">A</span><span class="bottom">2</span></span><span class="fs-paren">)</span> = <span class="fs-frac"><span class="top">sin A</span><span class="bottom">1 + cos A</span></span></span></div>
-            <div class="fs-formula"><span class="fs-line">tan<span class="fs-paren">(</span><span class="fs-frac"><span class="top">A</span><span class="bottom">2</span></span><span class="fs-paren">)</span> = <span class="fs-frac"><span class="top">1 − cos A</span><span class="bottom">sin A</span></span></span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\sin^2\left(\frac{A}{2}\right) = \frac{1 - \cos A}{2}">sin²(A/2) = (1 − cos A)/2</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\cos^2\left(\frac{A}{2}\right) = \frac{1 + \cos A}{2}">cos²(A/2) = (1 + cos A)/2</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\tan\left(\frac{A}{2}\right) = \frac{\sin A}{1 + \cos A}">tan(A/2) = sin A / (1 + cos A)</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\tan\left(\frac{A}{2}\right) = \frac{1 - \cos A}{\sin A}">tan(A/2) = (1 − cos A) / sin A</span></div>
           </section>
           <section class="fs-card">
             <h3><span class="fs-num">6</span> Product-to-sum</h3>
-            <div class="fs-formula"><span class="fs-line">2 sin A cos B = sin(A + B) + sin(A − B)</span></div>
-            <div class="fs-formula"><span class="fs-line">2 cos A sin B = sin(A + B) − sin(A − B)</span></div>
-            <div class="fs-formula"><span class="fs-line">2 cos A cos B = cos(A + B) + cos(A − B)</span></div>
-            <div class="fs-formula"><span class="fs-line">2 sin A sin B = cos(A − B) − cos(A + B)</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="2\sin A\cos B = \sin(A + B) + \sin(A - B)">2 sin A cos B = sin(A + B) + sin(A − B)</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="2\cos A\sin B = \sin(A + B) - \sin(A - B)">2 cos A sin B = sin(A + B) − sin(A − B)</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="2\cos A\cos B = \cos(A + B) + \cos(A - B)">2 cos A cos B = cos(A + B) + cos(A − B)</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="2\sin A\sin B = \cos(A - B) - \cos(A + B)">2 sin A sin B = cos(A − B) − cos(A + B)</span></div>
           </section>
           <section class="fs-card wide">
             <h3><span class="fs-num">7</span> Sum-to-product</h3>
             <div class="fs-two">
-              <div class="fs-formula"><span class="fs-line">sin C + sin D = 2 sin <span class="fs-frac"><span class="top">C + D</span><span class="bottom">2</span></span> cos <span class="fs-frac"><span class="top">C − D</span><span class="bottom">2</span></span></span></div>
-              <div class="fs-formula"><span class="fs-line">sin C − sin D = 2 cos <span class="fs-frac"><span class="top">C + D</span><span class="bottom">2</span></span> sin <span class="fs-frac"><span class="top">C − D</span><span class="bottom">2</span></span></span></div>
-              <div class="fs-formula"><span class="fs-line">cos C + cos D = 2 cos <span class="fs-frac"><span class="top">C + D</span><span class="bottom">2</span></span> cos <span class="fs-frac"><span class="top">C − D</span><span class="bottom">2</span></span></span></div>
+              <div class="fs-formula"><span class="katex-eq" data-tex="\sin C + \sin D = 2\sin\left(\frac{C + D}{2}\right)\cos\left(\frac{C - D}{2}\right)">sin C + sin D = 2 sin((C+D)/2) cos((C−D)/2)</span></div>
+              <div class="fs-formula"><span class="katex-eq" data-tex="\sin C - \sin D = 2\cos\left(\frac{C + D}{2}\right)\sin\left(\frac{C - D}{2}\right)">sin C − sin D = 2 cos((C+D)/2) sin((C−D)/2)</span></div>
+              <div class="fs-formula"><span class="katex-eq" data-tex="\cos C + \cos D = 2\cos\left(\frac{C + D}{2}\right)\cos\left(\frac{C - D}{2}\right)">cos C + cos D = 2 cos((C+D)/2) cos((C−D)/2)</span></div>
               <div class="fs-formula">
-                <span class="fs-line">cos C − cos D = −2 sin <span class="fs-frac"><span class="top">C + D</span><span class="bottom">2</span></span> sin <span class="fs-frac"><span class="top">C − D</span><span class="bottom">2</span></span></span>
-                <span class="fs-line">= 2 sin <span class="fs-frac"><span class="top">C + D</span><span class="bottom">2</span></span> sin <span class="fs-frac"><span class="top">D − C</span><span class="bottom">2</span></span></span>
+                <span class="katex-eq" data-tex="\cos C - \cos D = -2\sin\left(\frac{C + D}{2}\right)\sin\left(\frac{C - D}{2}\right)">cos C − cos D = −2 sin((C+D)/2) sin((C−D)/2)</span>
+                <span class="katex-eq" data-tex="= 2\sin\left(\frac{C + D}{2}\right)\sin\left(\frac{D - C}{2}\right)">= 2 sin((C+D)/2) sin((D−C)/2)</span>
               </div>
             </div>
           </section>
           <section class="fs-card">
             <h3><span class="fs-num">8</span> General solutions</h3>
             <div class="fs-formula">
-              <span class="fs-line fs-line-muted">sin θ = sin α</span>
-              <span class="fs-line">θ = nπ + (−1)<sup>n</sup> · α</span>
+              <span class="katex-eq fs-line-muted" data-tex="\sin\theta = \sin\alpha">sin θ = sin α</span>
+              <span class="katex-eq" data-tex="\theta = n\pi + (-1)^n\alpha">θ = nπ + (−1)ⁿ α</span>
             </div>
             <div class="fs-formula">
-              <span class="fs-line fs-line-muted">cos θ = cos α</span>
-              <span class="fs-line">θ = 2nπ ± α</span>
+              <span class="katex-eq fs-line-muted" data-tex="\cos\theta = \cos\alpha">cos θ = cos α</span>
+              <span class="katex-eq" data-tex="\theta = 2n\pi \pm \alpha">θ = 2nπ ± α</span>
             </div>
             <div class="fs-formula">
-              <span class="fs-line fs-line-muted">tan θ = tan α</span>
-              <span class="fs-line">θ = nπ + α</span>
+              <span class="katex-eq fs-line-muted" data-tex="\tan\theta = \tan\alpha">tan θ = tan α</span>
+              <span class="katex-eq" data-tex="\theta = n\pi + \alpha">θ = nπ + α</span>
             </div>
-            <p class="fs-sub">Here n ∈ ℤ (any integer). Angles are in radians.</p>
+            <p class="fs-sub">Here <span class="katex-eq" data-inline="true" data-tex="n \in \mathbb{Z}">n ∈ ℤ</span> (any integer). Angles are in radians.</p>
           </section>
           <section class="fs-card">
             <h3><span class="fs-num">9</span> Allied &amp; complementary angles</h3>
-            <div class="fs-formula"><span class="fs-line">sin(90° − θ) = cos θ</span></div>
-            <div class="fs-formula"><span class="fs-line">cos(90° − θ) = sin θ</span></div>
-            <div class="fs-formula"><span class="fs-line">tan(90° − θ) = cot θ</span></div>
-            <div class="fs-formula"><span class="fs-line">sin(180° − θ) = sin θ</span></div>
-            <div class="fs-formula"><span class="fs-line">cos(180° − θ) = −cos θ</span></div>
-            <div class="fs-formula"><span class="fs-line">tan(180° + θ) = tan θ</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\sin(90^\circ - \theta) = \cos\theta">sin(90° − θ) = cos θ</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\cos(90^\circ - \theta) = \sin\theta">cos(90° − θ) = sin θ</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\tan(90^\circ - \theta) = \cot\theta">tan(90° − θ) = cot θ</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\sin(180^\circ - \theta) = \sin\theta">sin(180° − θ) = sin θ</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\cos(180^\circ - \theta) = -\cos\theta">cos(180° − θ) = −cos θ</span></div>
+            <div class="fs-formula"><span class="katex-eq" data-tex="\tan(180^\circ + \theta) = \tan\theta">tan(180° + θ) = tan θ</span></div>
           </section>
           <section class="fs-card wide">
             <h3><span class="fs-num">10</span> Degree–radian conversion</h3>
             <div class="fs-two">
-              <div class="fs-formula"><span class="fs-line"><strong>180° = π radians</strong></span></div>
-              <div class="fs-formula"><span class="fs-line">Radians = Degrees × <span class="fs-frac"><span class="top">π</span><span class="bottom">180</span></span></span></div>
+              <div class="fs-formula"><span class="katex-eq" data-tex="180^\circ = \pi\text{ radians}">180° = π radians</span></div>
+              <div class="fs-formula"><span class="katex-eq" data-tex="\text{Radians} = \text{Degrees} \times \frac{\pi}{180}">Radians = Degrees × π/180</span></div>
             </div>
           </section>
         </div>
@@ -1405,6 +1383,24 @@
     document.body.style.overflow = "hidden";
   }
 
+  function renderKatexIn(container) {
+    if (!window.katex) return;
+    container.querySelectorAll(".katex-eq").forEach((el) => {
+      const tex = el.dataset.tex;
+      if (!tex) return;
+      window.katex.render(tex, el, {
+        displayMode: el.dataset.inline !== "true",
+        throwOnError: false
+      });
+    });
+  }
+
+  window.addEventListener("load", () => {
+    if (viewerMode === "formula" && formulaContainer.classList.contains("active")) {
+      renderKatexIn(formulaContainer);
+    }
+  });
+
   function openFormulaModal(formulaId) {
     const formulaMeta = FORMULAS_DATA[formulaId];
     if (!formulaMeta) return;
@@ -1412,6 +1408,7 @@
     pdfFrame.src = "";
     pdfZoomStage.classList.add("hidden");
     formulaContainer.innerHTML = formulaMeta.html;
+    renderKatexIn(formulaContainer);
     formulaContainer.classList.add("active");
     if (viewportMeta) viewportMeta.setAttribute("content", VIEWPORT_PDF);
     setPdfZoom(1);
