@@ -4,9 +4,9 @@
   "description": "Access HSC Physics and Higher Math lecture sheets.",
   "start_url": "./index.html",
   "id": "./index.html",
-  "display": "standalone",
-  "background_color": "#f5f6fa",
-  "theme_color": "#f5f6fa",
+  "display": "fullscreen",
+  "background_color": "#0c0e14",
+  "theme_color": "#0c0e14",
   "orientation": "portrait-primary",
   "icons": [
     {
